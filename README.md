@@ -1,12 +1,12 @@
 <div align="center">
 
 ```
-┌──────────────────────────────────────────────────┐
-│  root@pie-script:~$ whoami                        │
+┌────────────────────────────────────────────────────┐
+│  root@pie-script:~$ whoami                         │
 │  > CS student · AppSec + AI Security               │
-│  root@pie-script:~$ cat status.txt                │
-│  > 3rd year · building in public · always learning  │
-└──────────────────────────────────────────────────┘
+│  root@pie-script:~$ cat status.txt                 │
+│  > 3rd year · building in public · always learning │
+└────────────────────────────────────────────────────┘
 ```
 
 </div>
