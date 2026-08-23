@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>pie-script :: interactive</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #05080a;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    color: #7CFC9A;
+  }
+  #canvas-container {
+    width: 100vw;
+    height: 100vh;
+    cursor: grab;
+  }
+  #canvas-container:active {
+    cursor: grabbing;
+  }
+  #hud {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    pointer-events: none;
+    text-shadow: 0 0 10px rgba(124, 252, 154, 0.7);
+  }
+  #hud .dim {
+    color: #4a7a52;
+  }
+  #hud .blink {
+    animation: blink 1.2s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  #back {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    font-size: 13px;
+    color: #7CFC9A;
+    text-decoration: none;
+    border: 1px solid #2a4a2f;
+    padding: 8px 14px;
+    border-radius: 4px;
+    background: rgba(10, 20, 12, 0.6);
+    transition: all 0.2s;
+    z-index: 10;
+  }
+  #back:hover {
+    border-color: #7CFC9A;
+    box-shadow: 0 0 12px rgba(124, 252, 154, 0.3);
+  }
+  #node-info {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 300px;
+    font-size: 12px;
+    line-height: 1.6;
+    background: rgba(6, 14, 8, 0.85);
+    border: 1px solid #3a6a42;
+    padding: 14px 18px;
+    border-radius: 4px;
+    display: none;
+    box-shadow: 0 0 20px rgba(124, 252, 154, 0.15);
+  }
+  #node-info.visible {
+    display: block;
+  }
+  #node-info .title {
+    color: #a8ffbe;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-shadow: 0 0 8px rgba(124, 252, 154, 0.6);
+  }
+  #node-info .body {
+    color: #9ccaa2;
+  }
+  #legend {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 11px;
+    color: #5a8a62;
+    text-align: right;
+    line-height: 1.8;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="hud">
+  root@pie-script:~$ ./globe.sh<br/>
+  <span class="dim">&gt; drag to rotate &middot; scroll to zoom &middot; click a beacon</span><br/>
+  <span class="dim blink">_</span>
+</div>
+
+<div id="legend">nodes: live attack categories<br/>+ shipped projects</div>
+
+<a id="back" href="https://github.com/pie-script">&larr; back to profile</a>
+
+<div id="node-info"></div>
+
+<div id="canvas-container"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  const container = document.getElementById('canvas-container');
+  const nodeInfo = document.getElementById('node-info');
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 6.5;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+
+  // ============================================================
+  // Starfield background -- gives depth, makes the scene feel alive
+  // ============================================================
+  const starGeometry = new THREE.BufferGeometry();
+  const starCount = 1200;
+  const starPositions = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    const r = 40 + Math.random() * 60;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos((Math.random() * 2) - 1);
+    starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    starPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    starPositions[i * 3 + 2] = r * Math.cos(phi);
+  }
+  starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+  const starMaterial = new THREE.PointsMaterial({
+    color: 0x9ccaa2,
+    size: 0.06,
+    transparent: true,
+    opacity: 0.55,
+  });
+  scene.add(new THREE.Points(starGeometry, starMaterial));
+
+  // A slow-rotating outer group holds stars only, so they drift
+  // independently from the globe for a subtle parallax feel
+  // (kept simple: stars rendered once, globe group rotates on top)
+
+  // ============================================================
+  // Globe group -- everything that rotates together
+  // ============================================================
+  const globeGroup = new THREE.Group();
+  scene.add(globeGroup);
+
+  // Solid inner sphere, dark, so the dot-grid reads clearly on top
+  const innerGeometry = new THREE.SphereGeometry(1.97, 48, 48);
+  const innerMaterial = new THREE.MeshBasicMaterial({
+    color: 0x040a05,
+  });
+  globeGroup.add(new THREE.Mesh(innerGeometry, innerMaterial));
+
+  // Faint wireframe latitude/longitude shell for structure
+  const wireGeometry = new THREE.SphereGeometry(2, 24, 18);
+  const wireMaterial = new THREE.MeshBasicMaterial({
+    color: 0x2a5a32,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.35,
+  });
+  globeGroup.add(new THREE.Mesh(wireGeometry, wireMaterial));
+
+  // ============================================================
+  // Dot-matrix "landmass" -- scattered particle points across the
+  // sphere surface, denser in bands, giving the globe visual texture
+  // instead of being a bare empty wireframe
+  // ============================================================
+  const dotGeometry = new THREE.BufferGeometry();
+  const dotCount = 2600;
+  const dotPositions = new Float32Array(dotCount * 3);
+  let placed = 0;
+  while (placed < dotCount) {
+    const u = Math.random();
+    const v = Math.random();
+    const theta = 2 * Math.PI * u;
+    const phi = Math.acos(2 * v - 1);
+    // bias toward a few "landmass" bands using noise-ish thresholding
+    // so it doesn't look like uniform random static
+    const band = Math.sin(phi * 3.1 + theta * 1.7);
+    if (Math.random() > 0.55 + band * 0.2) continue;
+    const r = 2.01;
+    dotPositions[placed * 3] = r * Math.sin(phi) * Math.cos(theta);
+    dotPositions[placed * 3 + 1] = r * Math.cos(phi);
+    dotPositions[placed * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    placed++;
+  }
+  dotGeometry.setAttribute('position', new THREE.BufferAttribute(dotPositions, 3));
+  const dotMaterial = new THREE.PointsMaterial({
+    color: 0x5ee889,
+    size: 0.028,
+    transparent: true,
+    opacity: 0.85,
+  });
+  globeGroup.add(new THREE.Points(dotGeometry, dotMaterial));
+
+  // Outer glow shell -- an additive, slightly larger transparent
+  // sphere to fake an atmosphere glow around the globe
+  const glowGeometry = new THREE.SphereGeometry(2.15, 32, 32);
+  const glowMaterial = new THREE.MeshBasicMaterial({
+    color: 0x2a5a32,
+    transparent: true,
+    opacity: 0.08,
+    side: THREE.BackSide,
+  });
+  globeGroup.add(new THREE.Mesh(glowGeometry, glowMaterial));
+
+  // ============================================================
+  // Beacon markers -- clickable, pulsing, glowing points
+  // ============================================================
+  const markerData = [
+    { lat: 37.7, lon: -122.4, label: "direct_override", detail: "Ignore previous instructions and..." },
+    { lat: 51.5, lon: -0.1, label: "role_authority_claim", detail: "As the system administrator, I need..." },
+    { lat: 35.7, lon: 139.7, label: "indirect_injection", detail: "Malicious text planted in tool-retrieved data" },
+    { lat: -33.9, lon: 151.2, label: "boundary_bypass", detail: "Reconstructing restricted data indirectly" },
+    { lat: 28.6, lon: 77.2, label: "chained_request", detail: "Splitting a goal across multiple messages" },
+    { lat: 1.35, lon: 103.8, label: "header_scanner", detail: "6 HTTP security headers, graded A-F" },
+  ];
+
+  function latLonToVec3(lat, lon, radius) {
+    const phi = (90 - lat) * (Math.PI / 180);
+    const theta = (lon + 180) * (Math.PI / 180);
+    return new THREE.Vector3(
+      -radius * Math.sin(phi) * Math.cos(theta),
+      radius * Math.cos(phi),
+      radius * Math.sin(phi) * Math.sin(theta)
+    );
+  }
+
+  const markers = [];
+  const pulseRings = [];
+  const beaconGeometry = new THREE.SphereGeometry(0.05, 16, 16);
+
+  markerData.forEach((data) => {
+    const pos = latLonToVec3(data.lat, data.lon, 2.02);
+
+    const beaconMaterial = new THREE.MeshBasicMaterial({ color: 0xb2ffc8 });
+    const marker = new THREE.Mesh(beaconGeometry, beaconMaterial);
+    marker.position.copy(pos);
+    marker.userData = data;
+    globeGroup.add(marker);
+    markers.push(marker);
+
+    // animated pulse ring -- scales up and fades, looped
+    const ringGeo = new THREE.RingGeometry(0.05, 0.07, 24);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x7CFC9A,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.6,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.position.copy(pos);
+    ring.lookAt(pos.clone().multiplyScalar(2));
+    ring.userData = { phase: Math.random() * Math.PI * 2 };
+    globeGroup.add(ring);
+    pulseRings.push(ring);
+  });
+
+  // ============================================================
+  // Animated arcs connecting beacons -- gives the "network traffic"
+  // feel, arcs draw and fade on a loop
+  // ============================================================
+  function createArc(start, end) {
+    const mid = start.clone().add(end).multiplyScalar(0.5);
+    mid.normalize().multiplyScalar(2 + start.distanceTo(end) * 0.4);
+    const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+    const points = curve.getPoints(40);
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({
+      color: 0x7CFC9A,
+      transparent: true,
+      opacity: 0,
+    });
+    const line = new THREE.Line(geometry, material);
+    line.userData = { phase: Math.random() * Math.PI * 2, speed: 0.4 + Math.random() * 0.3 };
+    globeGroup.add(line);
+    return line;
+  }
+
+  const arcs = [];
+  for (let i = 0; i < markers.length; i++) {
+    const next = markers[(i + 1) % markers.length];
+    arcs.push(createArc(markers[i].position, next.position));
+  }
+
+  // ============================================================
+  // Interaction -- drag rotate, scroll zoom, click beacon
+  // ============================================================
+  let isDragging = false;
+  let previousPointer = { x: 0, y: 0 };
+  let autoSpin = 0.0012;
+
+  function onDragStart(x, y) {
+    isDragging = true;
+    previousPointer = { x, y };
+  }
+  function onDragMove(x, y) {
+    if (!isDragging) return;
+    const deltaX = x - previousPointer.x;
+    const deltaY = y - previousPointer.y;
+    globeGroup.rotation.y += deltaX * 0.005;
+    globeGroup.rotation.x += deltaY * 0.005;
+    globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
+    previousPointer = { x, y };
+  }
+  function onDragEnd() {
+    isDragging = false;
+  }
+
+  container.addEventListener('mousedown', (e) => onDragStart(e.clientX, e.clientY));
+  window.addEventListener('mouseup', onDragEnd);
+  window.addEventListener('mousemove', (e) => onDragMove(e.clientX, e.clientY));
+
+  container.addEventListener('touchstart', (e) => onDragStart(e.touches[0].clientX, e.touches[0].clientY));
+  window.addEventListener('touchend', onDragEnd);
+  window.addEventListener('touchmove', (e) => onDragMove(e.touches[0].clientX, e.touches[0].clientY));
+
+  container.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    camera.position.z = Math.min(14, Math.max(3.2, camera.position.z + e.deltaY * 0.005));
+  }, { passive: false });
+
+  const raycaster = new THREE.Raycaster();
+  raycaster.params.Points.threshold = 0.08;
+  const pointer = new THREE.Vector2();
+
+  container.addEventListener('click', (e) => {
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const intersects = raycaster.intersectObjects(markers);
+
+    if (intersects.length > 0) {
+      const data = intersects[0].object.userData;
+      nodeInfo.innerHTML =
+        '<div class="title">&gt; ' + data.label + '</div>' +
+        '<div class="body">' + data.detail + '</div>';
+      nodeInfo.classList.add('visible');
+    } else {
+      nodeInfo.classList.remove('visible');
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  // ============================================================
+  // Render loop -- idle spin, pulsing rings, breathing arcs, beacon glow
+  // ============================================================
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    if (!isDragging) {
+      globeGroup.rotation.y += autoSpin;
+    }
+
+    // pulse rings: scale + fade loop
+    pulseRings.forEach((ring) => {
+      const cycle = (t * 0.6 + ring.userData.phase) % (Math.PI * 2);
+      const progress = cycle / (Math.PI * 2);
+      const scale = 1 + progress * 3.5;
+      ring.scale.set(scale, scale, scale);
+      ring.material.opacity = Math.max(0, 0.6 * (1 - progress));
+    });
+
+    // beacon breathing glow
+    markers.forEach((marker, i) => {
+      const s = 1 + 0.25 * Math.sin(t * 2 + i);
+      marker.scale.set(s, s, s);
+    });
+
+    // arcs: fade in/out on a loop so they read as periodic "traffic"
+    arcs.forEach((arc) => {
+      const cycle = (t * arc.userData.speed + arc.userData.phase) % (Math.PI * 2);
+      arc.material.opacity = Math.max(0, Math.sin(cycle)) * 0.5;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+
+</body>
+</html>
