@@ -1,94 +1,148 @@
+<!-- Header Wave -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F0F1A,50:1a1a2e,100:16213e&height=120&section=header&animation=fadeIn" />
+
 <div align="center">
 
-# Hi there, I'm <span style="color:#6C5CE7;">@pie-script</span> 👋
-### 🛡️ Cybersecurity Practitioner • AI / LLM Security Researcher • Data Systems Builder
+<!-- Animated Name -->
+<a href="https://github.com/pie-script">
+  <img src="https://readme-typing-svg.demolab.com?font=Outfit&weight=700&size=36&duration=3000&pause=800&color=A78BFA&center=true&vCenter=true&width=700&lines=Hey+there%2C+I'm+%40pie-script+%F0%9F%91%8B;AppSec+%26+AI+Security+Researcher;Building+Secure+Things+Carefully." alt="Typing Animation" />
+</a>
 
+<br/>
+
+<!-- Calm subtitle -->
 <p align="center">
-  <a href="https://github.com/pie-script">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=6C5CE7&center=true&vCenter=true&width=620&lines=AppSec+%26+Web+Vulnerability+Analysis;LLM+Agent+Security+%26+Prompt+Injection;Building+Hardened+Tool-Calling+Harnesses;Data+Engineering+%26+Streaming+Pipelines" alt="Typing SVG" />
-  </a>
+  <img src="https://readme-typing-svg.demolab.com?font=Outfit&weight=400&size=16&duration=4000&pause=1000&color=94A3B8&center=true&vCenter=true&width=600&lines=Exploring+the+trust+boundaries+of+modern+software.;The+vulnerability+is+rarely+inside+the+model+—+it's+in+the+code+around+it." alt="Subtitle" />
 </p>
 
-<p align="center">
-  <a href="#-security--engineering-focus"><img src="https://img.shields.io/badge/Focus-AppSec%20%26%20AI%20Security-6C5CE7?style=for-the-badge&logo=securityscorecard&logoColor=white" /></a>
-  <a href="#-featured-projects"><img src="https://img.shields.io/badge/Status-Actively%20Building-00B894?style=for-the-badge" /></a>
-  <a href="https://github.com/pie-script?tab=repositories"><img src="https://img.shields.io/badge/Repositories-Public%20Research-0984E3?style=for-the-badge&logo=github&logoColor=white" /></a>
+<br/>
+
+<!-- Calm Status Badges -->
+<p>
+  <img src="https://img.shields.io/badge/🔐%20AppSec%20%26%20AI%20Security-1a1a2e?style=for-the-badge&labelColor=1a1a2e&color=A78BFA" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/🌱%20Actively%20Building-1a1a2e?style=for-the-badge&labelColor=1a1a2e&color=34D399" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/📍%20TryHackMe%20Learner-1a1a2e?style=for-the-badge&labelColor=1a1a2e&color=60A5FA" />
 </p>
 
 </div>
 
 ---
 
-## ⚡ About Me
+<div align="center">
 
-I am a Computer Science practitioner dedicated to **Application Security, LLM/AI Agent Safety, and Data Systems**. I specialize in understanding how software fails at trust boundaries—from unparameterized API calls and misconfigured HTTP headers to confused-deputy vulnerabilities in agentic AI.
+## 〰️ &nbsp; About Me &nbsp; 〰️
 
-- 🔭 **Current Focus**: Researching tool-calling vulnerabilities, indirect prompt injections, and privilege escalation in autonomous LLM agents.
-- 🛠️ **Engineering Philosophy**: Disciplined, empirical security testing—building verifiable harnesses rather than relying on guesswork.
-- 🎯 **Domains**: Web AppSec (OWASP Top 10), Agentic AI Security, Kafka Data Pipelines, Practical Cryptography.
+</div>
+
+```yaml
+name       : pie-script
+focus      : Application Security · LLM / AI Agent Safety · Data Systems
+philosophy : Empirical, evidence-backed security testing — not guesswork.
+currently  : Researching tool-calling vulnerabilities and confused-deputy attacks in agentic LLMs.
+learning   : OWASP Top 10, LLM Security (OWASP LLM Top 10), TryHackMe Paths.
+```
 
 ---
 
-## 🧰 Tech Stack & Security Arsenal
-
 <div align="center">
 
-### 🔒 Security & AI Systems
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Google%20GenAI-4285F4?style=flat-square&logo=google&logoColor=white)
-![OWASP](https://img.shields.io/badge/OWASP-Top%2010%20%26%20LLM%20Top%2010-E0234E?style=flat-square&logo=owasp&logoColor=white)
-![Burp Suite](https://img.shields.io/badge/Burp%20Suite-AppSec-FF6633?style=flat-square&logo=portswigger&logoColor=white)
-![TryHackMe](https://img.shields.io/badge/TryHackMe-Hands--on%20Labs-C11F1F?style=flat-square&logo=tryhackme&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-Bash%20%26%20POSIX-FCC624?style=flat-square&logo=linux&logoColor=black)
+## 〰️ &nbsp; Security & Engineering Stack &nbsp; 〰️
 
-### ⚙️ Data Engineering & Backend
-![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-Streaming-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![UV](https://img.shields.io/badge/uv-Fast%20Python-DE5FE9?style=flat-square&logo=astral&logoColor=white)
-![Git](https://img.shields.io/badge/Git-Version%20Control-F05032?style=flat-square&logo=git&logoColor=white)
-![PyTest](https://img.shields.io/badge/PyTest-Automated%20Testing-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?style=flat-square&logo=docker&logoColor=white)
+<!-- Security Row -->
+**Security & AI Systems**
+
+![Python](https://img.shields.io/badge/Python-0F0F1A?style=for-the-badge&logo=python&logoColor=A78BFA)
+![Google Gemini](https://img.shields.io/badge/Gemini%20API-0F0F1A?style=for-the-badge&logo=google&logoColor=60A5FA)
+![OWASP](https://img.shields.io/badge/OWASP%20Top%2010-0F0F1A?style=for-the-badge&logo=owasp&logoColor=F87171)
+![TryHackMe](https://img.shields.io/badge/TryHackMe-0F0F1A?style=for-the-badge&logo=tryhackme&logoColor=34D399)
+![Prompt Injection](https://img.shields.io/badge/Prompt%20Injection%20Testing-0F0F1A?style=for-the-badge&logoColor=FBBF24)
+
+<br/>
+
+**Tools & Environment**
+
+![Git](https://img.shields.io/badge/Git-0F0F1A?style=for-the-badge&logo=git&logoColor=F97316)
+![VS Code](https://img.shields.io/badge/VS%20Code-0F0F1A?style=for-the-badge&logo=visualstudiocode&logoColor=60A5FA)
+![uv](https://img.shields.io/badge/uv%20Package%20Manager-0F0F1A?style=for-the-badge&logoColor=A78BFA)
+![Linux](https://img.shields.io/badge/Linux-0F0F1A?style=for-the-badge&logo=linux&logoColor=FBBF24)
+![Kafka](https://img.shields.io/badge/Apache%20Kafka-0F0F1A?style=for-the-badge&logo=apachekafka&logoColor=94A3B8)
 
 </div>
 
 ---
 
-## 🌟 Featured Security & Engineering Projects
+<div align="center">
 
-<table>
+## 〰️ &nbsp; Featured Projects &nbsp; 〰️
+
+</div>
+
+<table align="center">
   <tr>
-    <td width="50%" valign="top">
-      <h3>🛡️ <a href="https://github.com/pie-script/llm-agent-testbed">llm-agent-testbed</a></h3>
-      <p>An empirical security evaluation harness testing LLM agents against prompt injection, confused-deputy privilege escalation, and tool boundary bypasses.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square" />
-        <img src="https://img.shields.io/badge/Gemini-3.6%20Flash-green?style=flat-square" />
-        <img src="https://img.shields.io/badge/OWASP-Agentic%20AI-red?style=flat-square" />
+    <td width="50%">
+      <h3 align="center">🛡️ LLM Agent Security Testbed</h3>
+      <p align="center">
+        <a href="https://github.com/pie-script/llm-agent-testbed">
+          <img src="https://img.shields.io/badge/View%20Project-A78BFA?style=for-the-badge&logo=github&logoColor=white" />
+        </a>
+      </p>
+      <p align="center">
+        Empirical harness testing whether tool-calling LLM agents can be manipulated via prompt injection, confused-deputy attacks, and indirect data injections. Runs 5 OWASP-aligned attack categories against naive vs. hardened tool backends.
+      </p>
+      <p align="center">
+        <img src="https://img.shields.io/badge/Python-A78BFA?style=flat-square&logo=python&logoColor=white" />
+        <img src="https://img.shields.io/badge/Gemini%20API-60A5FA?style=flat-square&logo=google&logoColor=white" />
+        <img src="https://img.shields.io/badge/OWASP%20LLM%20Top%2010-F87171?style=flat-square" />
       </p>
     </td>
-    <td width="50%" valign="top">
-      <h3>🔍 <a href="https://github.com/pie-script/http-headers-scanner">http-headers-scanner</a></h3>
-      <p>Automated security header scanner analyzing web endpoints for missing defenses (CSP, HSTS, X-Frame-Options) with actionable remediation steps.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Python-Security-3776AB?style=flat-square" />
-        <img src="https://img.shields.io/badge/HTTP-Audit-orange?style=flat-square" />
+    <td width="50%">
+      <h3 align="center">🔍 HTTP Header Scanner</h3>
+      <p align="center">
+        <a href="https://github.com/pie-script/http-headers-scanner">
+          <img src="https://img.shields.io/badge/View%20Project-34D399?style=for-the-badge&logo=github&logoColor=white" />
+        </a>
+      </p>
+      <p align="center">
+        Structured scanner evaluating HTTP security response headers against OWASP benchmarks. Produces graded findings with severity classification and remediation guidance.
+      </p>
+      <p align="center">
+        <img src="https://img.shields.io/badge/Python-34D399?style=flat-square&logo=python&logoColor=white" />
+        <img src="https://img.shields.io/badge/HTTP%20Security-60A5FA?style=flat-square" />
+        <img src="https://img.shields.io/badge/OWASP%20Top%2010-F87171?style=flat-square" />
       </p>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <h3>📖 <a href="https://github.com/pie-script/cybersecurity-handbook">cybersecurity-handbook</a></h3>
-      <p>Documented technical walk-throughs, vulnerability mechanics, and defensive takeaways from real-world TryHackMe rooms and AppSec modules.</p>
-      <p>
-        <img src="https://img.shields.io/badge/AppSec-OWASP-FF5722?style=flat-square" />
-        <img src="https://img.shields.io/badge/Hands--on-Labs-green?style=flat-square" />
+    <td width="50%">
+      <h3 align="center">📊 Smart Log Anomaly Detector</h3>
+      <p align="center">
+        <a href="https://github.com/pie-script/smart-log-anomaly-detector">
+          <img src="https://img.shields.io/badge/View%20Project-FBBF24?style=for-the-badge&logo=github&logoColor=white" />
+        </a>
+      </p>
+      <p align="center">
+        AI-assisted log analysis pipeline that flags anomalous patterns in system logs using structured rule matching combined with LLM-based reasoning.
+      </p>
+      <p align="center">
+        <img src="https://img.shields.io/badge/Python-FBBF24?style=flat-square&logo=python&logoColor=white" />
+        <img src="https://img.shields.io/badge/Log%20Analysis-94A3B8?style=flat-square" />
       </p>
     </td>
-    <td width="50%" valign="top">
-      <h3>⚡ <a href="https://github.com/pie-script/Kafka-StreamStore">Kafka-StreamStore</a></h3>
-      <p>High-throughput real-time stream processing and event sourcing store built with Apache Kafka and robust data consumer logic.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Kafka-Streaming-black?style=flat-square" />
-        <img src="https://img.shields.io/badge/Data%20Eng-Pipelines-9C27B0?style=flat-square" />
+    <td width="50%">
+      <h3 align="center">📚 TryHackMe Pre-Security Notes</h3>
+      <p align="center">
+        <a href="https://github.com/pie-script/Pre_Security_Notes">
+          <img src="https://img.shields.io/badge/View%20Notes-F472B6?style=for-the-badge&logo=github&logoColor=white" />
+        </a>
+      </p>
+      <p align="center">
+        Structured markdown notes documenting every room in TryHackMe's Pre-Security path — networking fundamentals, Linux basics, web principles, and more.
+      </p>
+      <p align="center">
+        <img src="https://img.shields.io/badge/TryHackMe-F472B6?style=flat-square&logo=tryhackme&logoColor=white" />
+        <img src="https://img.shields.io/badge/Security%20Learning-94A3B8?style=flat-square" />
       </p>
     </td>
   </tr>
@@ -96,23 +150,51 @@ I am a Computer Science practitioner dedicated to **Application Security, LLM/AI
 
 ---
 
-## 📊 GitHub Analytics & Activity
-
 <div align="center">
-  <table border="0">
-    <tr>
-      <td>
-        <img src="https://github-readme-stats.vercel.app/api?username=pie-script&show_icons=true&theme=tokyonight&hide_border=true&title_color=6C5CE7&icon_color=00B894&text_color=A0A0A0&bg_color=1A1B27" height="175" alt="GitHub Stats" />
-      </td>
-      <td>
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=pie-script&layout=compact&theme=tokyonight&hide_border=true&title_color=6C5CE7&text_color=A0A0A0&bg_color=1A1B27" height="175" alt="Top Languages" />
-      </td>
-    </tr>
-  </table>
+
+## 〰️ &nbsp; GitHub Stats &nbsp; 〰️
+
+<br/>
+
+<img height="160em" src="https://github-readme-stats.vercel.app/api?username=pie-script&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0F0F1A&title_color=A78BFA&icon_color=60A5FA&text_color=94A3B8&ring_color=A78BFA" />
+&nbsp;&nbsp;
+<img height="160em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pie-script&layout=compact&theme=tokyonight&hide_border=true&bg_color=0F0F1A&title_color=A78BFA&text_color=94A3B8" />
+
+<br/><br/>
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=pie-script&theme=tokyonight&hide_border=true&background=0F0F1A&stroke=A78BFA&ring=A78BFA&fire=60A5FA&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=94A3B8&currStreakNum=A78BFA&sideNums=60A5FA" />
+
 </div>
 
 ---
 
 <div align="center">
-  <sub>Built with focus & precision by <a href="https://github.com/pie-script">@pie-script</a></sub>
+
+## 〰️ &nbsp; Learning Path &nbsp; 〰️
+
+| Platform | Path / Focus | Status |
+|:---:|:---|:---:|
+| 🟥 **TryHackMe** | Pre-Security Path | ✅ Complete |
+| 🟥 **TryHackMe** | SOC Level 1 / Web Fundamentals | 🔄 In Progress |
+| 📖 **OWASP** | LLM Top 10 — Agentic Security | ✅ Applied in Projects |
+| 🛡️ **Projects** | LLM Agent Security Testbed (v1) | ✅ Complete |
+| 🛡️ **Projects** | HTTP Security Header Scanner | ✅ Complete |
+
 </div>
+
+---
+
+<div align="center">
+
+<br/>
+
+*"The vulnerability almost never lives inside the model. It lives in the gap between what the LLM asked for — and what the application code did without checking."*
+
+<br/>
+
+<img src="https://komarev.com/ghpvc/?username=pie-script&style=flat-square&color=A78BFA&label=Profile+Views" />
+
+</div>
+
+<!-- Footer Wave -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:16213e,50:1a1a2e,100:0F0F1A&height=100&section=footer&animation=fadeIn" />
