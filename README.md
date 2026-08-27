@@ -12,7 +12,7 @@
 
 <!-- Calm subtitle -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Outfit&weight=400&size=16&duration=4000&pause=1000&color=94A3B8&center=true&vCenter=true&width=600&lines=Exploring+the+trust+boundaries+of+modern+software.;The+vulnerability+is+rarely+inside+the+model+—+it's+in+the+code+around+it." alt="Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=Outfit&weight=400&size=16&duration=4000&pause=1000&color=94A3B8&center=true&vCenter=true&width=600&lines=Exploring+the+trust+boundaries+of+modern+software.;The+vulnerability+is+rarely+in+the+model+—+it's+in+the+code+around+it.;Building+secure%2C+verifiable%2C+empirical+things." alt="Subtitle" />
 </p>
 
 <br/>
@@ -156,13 +156,17 @@ learning   : OWASP Top 10, LLM Security (OWASP LLM Top 10), TryHackMe Paths.
 
 <br/>
 
-<img height="160em" src="https://github-readme-stats.vercel.app/api?username=pie-script&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0F0F1A&title_color=A78BFA&icon_color=60A5FA&text_color=94A3B8&ring_color=A78BFA" />
+<img height="160em" src="https://github-readme-stats.vercel.app/api?username=pie-script&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0F0F1A&title_color=A78BFA&icon_color=60A5FA&text_color=94A3B8&count_private=true" />
 &nbsp;&nbsp;
-<img height="160em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pie-script&layout=compact&theme=tokyonight&hide_border=true&bg_color=0F0F1A&title_color=A78BFA&text_color=94A3B8" />
+<img height="160em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pie-script&layout=compact&theme=tokyonight&hide_border=true&bg_color=0F0F1A&title_color=A78BFA&text_color=94A3B8&langs_count=6" />
 
 <br/><br/>
 
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=pie-script&theme=tokyonight&hide_border=true&background=0F0F1A&stroke=A78BFA&ring=A78BFA&fire=60A5FA&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=94A3B8&currStreakNum=A78BFA&sideNums=60A5FA" />
+<img src="https://streak-stats.demolab.com?user=pie-script&theme=tokyonight&hide_border=true&background=0F0F1A&stroke=A78BFA&ring=A78BFA&fire=60A5FA&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=94A3B8&currStreakNum=A78BFA&sideNums=60A5FA" />
+
+<br/><br/>
+
+<img src="https://github-profile-trophy.vercel.app/?username=pie-script&theme=tokyonight&no-frame=true&row=1&column=6&margin-w=8" />
 
 </div>
 
