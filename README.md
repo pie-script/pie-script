@@ -1,5 +1,5 @@
 <!-- Header Wave -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F0F1A,50:1a1a2e,100:16213e&height=140&section=header&text=pie-script&fontSize=40&fontColor=A78BFA&fontAlignY=65&animation=fadeIn&desc=AppSec%20%26%20AI%20Security%20Researcher&descAlignY=85&descSize=16&descColor=94A3B8" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F0F1A,50:1a1a2e,100:16213e&height=140&section=header&text=pie-script&fontSize=40&fontColor=A78BFA&fontAlignY=65&animation=fadeIn&desc=AppSec%20and%20AI%20Security%20Researcher&descAlignY=85&descSize=16&descColor=94A3B8" />
 
 <div align="center">
 
@@ -147,7 +147,7 @@ learning   : OWASP Top 10, LLM Security (OWASP LLM Top 10), TryHackMe Paths.
 <br/><br/>
 
 <a href="https://github.com/pie-script">
-  <img src="https://github-profile-trophy.vercel.app/?username=pie-script&theme=discord&no-frame=true&no-bg=true&row=1&column=6&margin-w=4" />
+  <img src="https://streak-stats.demolab.com?user=pie-script&theme=tokyonight&hide_border=true&background=0F0F1A&stroke=A78BFA&ring=A78BFA&fire=60A5FA&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=94A3B8&currStreakNum=A78BFA&sideNums=60A5FA" />
 </a>
 
 </div>
@@ -162,13 +162,13 @@ learning   : OWASP Top 10, LLM Security (OWASP LLM Top 10), TryHackMe Paths.
 
 <div align="center">
 
-| &nbsp; | Platform | Path / Focus | Status |
-|:---:|:---:|:---|:---:|
-| 🟥 | **TryHackMe** | Pre-Security Path | ✅ Complete |
-| 🟥 | **TryHackMe** | SOC Level 1 / Web Fundamentals | 🔄 In Progress |
-| 📖 | **OWASP** | LLM Top 10 — Agentic Security | ✅ Applied |
-| 🛡️ | **Projects** | LLM Agent Security Testbed (v1) | ✅ Complete |
-| 🛡️ | **Projects** | HTTP Security Header Scanner | ✅ Complete |
+| Platform | Path / Focus | Status |
+|:---|:---|:---:|
+| 🟥 **TryHackMe** | Pre-Security Path | ✅ Complete |
+| 🟥 **TryHackMe** | SOC Level 1 / Web Fundamentals | 🔄 In Progress |
+| 📖 **OWASP** | LLM Top 10 — Agentic Security | ✅ Applied |
+| 🛡️ **Projects** | LLM Agent Security Testbed (v1) | ✅ Complete |
+| 🛡️ **Projects** | HTTP Security Header Scanner | ✅ Complete |
 
 </div>
 
