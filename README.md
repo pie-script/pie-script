@@ -139,15 +139,7 @@ learning   : OWASP Top 10, LLM Security (OWASP LLM Top 10), TryHackMe Paths.
 <br/>
 
 <a href="https://github.com/pie-script">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=pie-script&show_icons=true&hide_border=true&theme=transparent&title_color=A78BFA&icon_color=60A5FA&text_color=94A3B8&bg_color=0F0F1A" />
-  &nbsp;
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=pie-script&layout=compact&hide_border=true&theme=transparent&title_color=A78BFA&text_color=94A3B8&bg_color=0F0F1A&langs_count=6" />
-</a>
-
-<br/><br/>
-
-<a href="https://github.com/pie-script">
-  <img src="https://streak-stats.demolab.com?user=pie-script&theme=tokyonight&hide_border=true&background=0F0F1A&stroke=A78BFA&ring=A78BFA&fire=60A5FA&currStreakLabel=94A3B8&sideLabels=94A3B8&dates=94A3B8&currStreakNum=A78BFA&sideNums=60A5FA" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=pie-script&theme=tokyonight" />
 </a>
 
 </div>
